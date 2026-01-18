@@ -1,0 +1,128 @@
+spring:
+  test:
+    database:
+      replace: none
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+sql:
+  executor:
+    max-script-length: 10000
+    query-timeout: 30
+    max-result-rows: 1000
+    max-string-length: 1000
+    max-nesting-level: 5
+    max-union-count: 3
+    max-join-count: 5
+    allowed-statement-types:
+      - SELECT
+      - INSERT
+      - CREATE TABLE
+      - DROP TABLE
+      - DROP TABLE IF EXISTS
+      - UPDATE
+      - DELETE
+    dangerous-keywords:
+      - DROP DATABASE
+      - TRUNCATE
+      - ALTER DATABASE
+      - CREATE DATABASE
+    dangerous-functions:
+      - pg_sleep
+      - system
+      - exec
+      - shell_exec
+      - eval
+      - xp_cmdshell
+      - sp_oacreate
+      - sp_adduser
+    function-whitelist:
+      - ABS
+      - ACOS
+      - ASIN
+      - ATAN
+      - ATAN2
+      - CEIL
+      - CEILING
+      - COS
+      - COT
+      - DEGREES
+      - EXP
+      - FLOOR
+      - LOG
+      - LOG10
+      - MOD
+      - PI
+      - POWER
+      - RADIANS
+      - ROUND
+      - SIGN
+      - SIN
+      - SQRT
+      - TAN
+      - TRUNC
+      - AVG
+      - COUNT
+      - MAX
+      - MIN
+      - SUM
+      - ARRAY_AGG
+      - STRING_AGG
+      - CONCAT
+      - CONCAT_WS
+      - LENGTH
+      - LOWER
+      - UPPER
+      - LTRIM
+      - RTRIM
+      - TRIM
+      - SUBSTRING
+      - REPLACE
+      - POSITION
+      - STRPOS
+      - COALESCE
+      - NULLIF
+      - GREATEST
+      - LEAST
+      - NOW
+      - CURRENT_DATE
+      - CURRENT_TIME
+      - CURRENT_TIMESTAMP
+      - DATE_PART
+      - DATE_TRUNC
+      - EXTRACT
+      - AGE
+      - TO_DATE
+      - TO_TIMESTAMP
+      - TO_CHAR
+      - CAST
+      - CONVERT
+      - JSON_BUILD_OBJECT
+      - JSON_BUILD_ARRAY
+      - JSON_OBJECT
+      - JSON_ARRAY
+      - ROW_TO_JSON
+      - ARRAY_TO_JSON
+      - ROW_NUMBER
+      - RANK
+      - DENSE_RANK
+      - LAG
+      - LEAD
+      - FIRST_VALUE
+      - LAST_VALUE
+      - VERSION
+      - CURRENT_USER
+      - CURRENT_DATABASE
+
+logging:
+  level:
+    com.sql.executor: DEBUG
+    org.springframework.jdbc: DEBUG
+    SQL_AUDIT: INFO

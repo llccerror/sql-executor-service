@@ -1,0 +1,172 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sql-executor-service
+  
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gaussdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+sql:
+  executor:
+    max-script-length: 10000
+    query-timeout: 30
+    max-result-rows: 1000
+    max-string-length: 1000
+    max-nesting-level: 5
+    max-union-count: 3
+    max-join-count: 5
+    allowed-statement-types:
+      - SELECT
+      - INSERT
+      - CREATE TABLE
+      - DROP TABLE
+      - DROP TABLE IF EXISTS
+      - UPDATE
+      - DELETE
+    dangerous-keywords:
+      - DROP DATABASE
+      - TRUNCATE
+      - ALTER DATABASE
+      - CREATE DATABASE
+    dangerous-functions:
+      - pg_sleep
+      - system
+      - exec
+      - shell_exec
+      - eval
+      - xp_cmdshell
+      - sp_oacreate
+      - sp_adduser
+    function-whitelist:
+      - ABS
+      - ACOS
+      - ASIN
+      - ATAN
+      - ATAN2
+      - CEIL
+      - CEILING
+      - COS
+      - COT
+      - DEGREES
+      - EXP
+      - FLOOR
+      - LOG
+      - LOG10
+      - MOD
+      - PI
+      - POWER
+      - RADIANS
+      - ROUND
+      - SIGN
+      - SIN
+      - SQRT
+      - TAN
+      - TRUNC
+      - AVG
+      - COUNT
+      - MAX
+      - MIN
+      - SUM
+      - ARRAY_AGG
+      - STRING_AGG
+      - JSON_AGG
+      - CONCAT
+      - CONCAT_WS
+      - LENGTH
+      - LOWER
+      - UPPER
+      - LTRIM
+      - RTRIM
+      - TRIM
+      - SUBSTRING
+      - REPLACE
+      - POSITION
+      - STRPOS
+      - COALESCE
+      - NULLIF
+      - GREATEST
+      - LEAST
+      - NOW
+      - CURRENT_DATE
+      - CURRENT_TIME
+      - CURRENT_TIMESTAMP
+      - DATE_PART
+      - DATE_TRUNC
+      - EXTRACT
+      - AGE
+      - TO_DATE
+      - TO_TIMESTAMP
+      - TO_CHAR
+      - CAST
+      - CONVERT
+      - JSON_BUILD_OBJECT
+      - JSON_BUILD_ARRAY
+      - JSON_OBJECT
+      - JSON_ARRAY
+      - ROW_TO_JSON
+      - ARRAY_TO_JSON
+      - ROW_NUMBER
+      - RANK
+      - DENSE_RANK
+      - LAG
+      - LEAD
+      - FIRST_VALUE
+      - LAST_VALUE
+      - VERSION
+      - CURRENT_USER
+      - CURRENT_DATABASE
+
+resilience4j:
+  ratelimiter:
+    instances:
+      sqlExecution:
+        limit-for-period: 10
+        limit-refresh-period: 1s
+        timeout-duration: 5s
+        register-health-indicator: true
+  circuitbreaker:
+    instances:
+      sqlExecution:
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        register-health-indicator: true
+
+logging:
+  level:
+    com.sql.executor: INFO
+    org.springframework.jdbc: DEBUG
+    SQL_AUDIT: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/sql-executor.log
+    max-size: 10MB
+    max-history: 30
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      file-name-pattern: logs/sql-executor-%d{yyyy-MM-dd}.%i.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: always
