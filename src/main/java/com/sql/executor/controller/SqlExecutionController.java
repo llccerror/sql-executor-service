@@ -35,13 +35,13 @@ public class SqlExecutionController {
             logger.info("SQL execution completed successfully");
             return ResponseEntity.ok(response);
         } catch (SqlSecurityException e) {
-            logger.error("Security violation: {}", e.getMessage());
+            logger.error("Security violation: {}", e.getMessage(), e);
             SqlExecutionResponse errorResponse = SqlExecutionResponse.failure(
                 "Security violation: " + e.getMessage()
             );
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponse);
         } catch (SqlExecutionException e) {
-            logger.error("SQL execution error: {}", e.getMessage());
+            logger.error("SQL execution error: {}", e.getMessage(), e);
             SqlExecutionResponse errorResponse = SqlExecutionResponse.failure(
                 "Execution error: " + e.getMessage()
             );
@@ -61,7 +61,7 @@ public class SqlExecutionController {
             sqlExecutionService.testConnection();
             return ResponseEntity.ok("OK");
         } catch (Exception e) {
-            logger.error("Health check failed: {}", e.getMessage());
+            logger.error("Health check failed: {}", e.getMessage(), e);
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("Database connection failed");
         }
     }

@@ -1,9 +1,21 @@
 package com.sql.executor.util;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;
+
+@Component
 public class EnvironmentUtil {
 
     private static final String DEV_PROFILES = "dev,development,test";
     private static final String PROD_PROFILES = "prod,production";
+
+    private static Environment environment;
+
+    @Autowired
+    public void setEnvironment(Environment environment) {
+        EnvironmentUtil.environment = environment;
+    }
 
     public static boolean isDevelopmentEnvironment() {
         String[] activeProfiles = getActiveProfiles();
@@ -34,10 +46,9 @@ public class EnvironmentUtil {
     }
 
     private static String[] getActiveProfiles() {
-        try {
-            return new String[0];
-        } catch (Exception e) {
-            return new String[0];
+        if (environment != null) {
+            return environment.getActiveProfiles();
         }
+        return new String[0];
     }
 }

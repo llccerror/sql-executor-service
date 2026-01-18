@@ -14,6 +14,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.sql.DataSource;
 import java.sql.ResultSetMetaData;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,9 @@ public class SqlExecutionService {
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
+    private DataSource dataSource;
+
+    @Autowired
     private SqlSecurityValidator securityValidator;
 
     @Autowired
@@ -34,6 +38,12 @@ public class SqlExecutionService {
 
     @Autowired
     private SqlExecutorProperties properties;
+
+    private JdbcTemplate createJdbcTemplateForQuery() {
+        JdbcTemplate template = new JdbcTemplate(dataSource);
+        template.setQueryTimeout(properties.getQueryTimeout());
+        return template;
+    }
 
     @Transactional
     public SqlExecutionResponse executeSqlScript(String sqlScript) {
@@ -110,13 +120,13 @@ public class SqlExecutionService {
 
     private QueryResult executeQuery(String sql) {
         try {
-            jdbcTemplate.setQueryTimeout(properties.getQueryTimeout());
+            JdbcTemplate queryTemplate = createJdbcTemplateForQuery();
             
             QueryResult queryResult = new QueryResult();
             List<String> columns = new ArrayList<>();
             List<List<Object>> rows = new ArrayList<>();
 
-            jdbcTemplate.query(sql, rs -> {
+            queryTemplate.query(sql, rs -> {
                 ResultSetMetaData metaData = rs.getMetaData();
                 int columnCount = metaData.getColumnCount();
 

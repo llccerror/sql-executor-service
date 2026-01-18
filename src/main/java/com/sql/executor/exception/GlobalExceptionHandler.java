@@ -37,7 +37,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(SqlSecurityException.class)
     public ResponseEntity<SqlExecutionResponse> handleSqlSecurityException(SqlSecurityException e) {
-        logger.error("Security exception: {}", e.getMessage());
+        logger.error("Security exception: {}", e.getMessage(), e);
         SqlExecutionResponse response = SqlExecutionResponse.failure(
             "Security violation: " + e.getMessage()
         );
@@ -61,7 +61,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationException(MethodArgumentNotValidException e) {
-        logger.error("Validation exception: {}", e.getMessage());
+        logger.error("Validation exception: {}", e.getMessage(), e);
         
         Map<String, Object> errors = new HashMap<>();
         Map<String, String> fieldErrors = new HashMap<>();
@@ -79,7 +79,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<SqlExecutionResponse> handleIllegalArgumentException(IllegalArgumentException e) {
-        logger.error("Illegal argument exception: {}", e.getMessage());
+        logger.error("Illegal argument exception: {}", e.getMessage(), e);
         SqlExecutionResponse response = SqlExecutionResponse.failure(
             "Invalid argument: " + e.getMessage()
         );

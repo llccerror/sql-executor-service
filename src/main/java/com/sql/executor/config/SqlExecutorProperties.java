@@ -2,7 +2,10 @@ package com.sql.executor.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
+import org.springframework.validation.annotation.Validated;
 
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -10,11 +13,21 @@ import java.util.Set;
 
 @Component
 @ConfigurationProperties(prefix = "sql.executor")
+@Validated
 public class SqlExecutorProperties {
 
+    @Min(1)
+    @Max(100000)
     private int maxScriptLength = 10000;
+
+    @Min(1)
+    @Max(300)
     private int queryTimeout = 30;
+
+    @Min(1)
+    @Max(1000000)
     private int maxResultRows = 1000;
+
     private int maxStringLength = 1000;
     private int maxNestingLevel = 5;
     private int maxUnionCount = 3;
