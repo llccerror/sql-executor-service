@@ -67,7 +67,8 @@ class SqlSecurityValidatorTest {
             SqlSecurityException.class,
             () -> securityValidator.validate(sql)
         );
-        assertTrue(exception.getMessage().contains("not in allowed function whitelist"));
+        assertEquals("FUNCTION_NOT_IN_WHITELIST", exception.getErrorCode());
+        assertTrue(exception.getMessage().contains("not in the allowed function whitelist"));
     }
 
 
@@ -98,6 +99,7 @@ class SqlSecurityValidatorTest {
             SqlSecurityException.class,
             () -> securityValidator.validate(sql)
         );
+        assertEquals("DANGEROUS_FUNCTION", exception.getErrorCode());
         assertTrue(exception.getMessage().contains("Dangerous function"));
     }
 

@@ -5,15 +5,14 @@ import com.sql.executor.exception.SqlSecurityException;
 import com.sql.executor.parser.FunctionExtractor;
 import com.sql.executor.parser.JSQLParserHelper;
 import net.sf.jsqlparser.statement.Statement;
-import net.sf.jsqlparser.statement.select.Select;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 @Service
 public class SqlSecurityValidator {
@@ -89,11 +88,10 @@ public class SqlSecurityValidator {
 
     private void validateDangerousFunctions(String sqlScript) {
         List<String> dangerousFunctions = properties.getDangerousFunctions();
-        String upperSql = sqlScript.toUpperCase();
 
         for (String function : dangerousFunctions) {
-            String pattern = function.toUpperCase() + "\\s*\\(";
-            if (upperSql.contains(pattern)) {
+            String pattern = "(?i)\\b" + Pattern.quote(function) + "\\s*\\(";
+            if (Pattern.compile(pattern).matcher(sqlScript).find()) {
                 throw new SqlSecurityException(
                     "Dangerous function detected: " + function,
                     "DANGEROUS_FUNCTION"
@@ -111,7 +109,7 @@ public class SqlSecurityValidator {
             for (String functionName : functions) {
                 if (!functionWhitelist.contains(functionName)) {
                     throw new SqlSecurityException(
-                        "Function '" + functionName + "' is not in allowed function whitelist",
+                        "Function '" + functionName + "' is not in the allowed function whitelist",
                         "FUNCTION_NOT_IN_WHITELIST"
                     );
                 }

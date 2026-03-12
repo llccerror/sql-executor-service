@@ -20,9 +20,9 @@
 
 ## 技术栈
 
-- JDK 21
-- Spring Boot 3.2.0
-- GaussDB200（兼容PostgreSQL）
+- JDK 1.8+
+- Spring Boot 2.7.x
+- GaussDB（兼容PostgreSQL）
 - Spring JDBC
 - Resilience4j（限流、熔断）
 - Hutool
@@ -37,7 +37,7 @@ sql-executor-service/
 │   │   └── SqlExecutionAuditAspect.java
 │   ├── config/
 │   │   ├── DatabaseConfig.java
-│   │   ├── RateLimiterConfig.java
+│   │   ├── SqlExecutorRateLimiterConfig.java
 │   │   └── SqlExecutorProperties.java
 │   ├── controller/
 │   │   └── SqlExecutionController.java
@@ -173,9 +173,9 @@ OK
 
 ### 1. SQL注入防护
 
-- 使用PreparedStatement参数化查询
+- SQL脚本执行前进行语句解析和安全校验
 - 检测常见的SQL注入模式
-- 过滤危险操作符和关键词
+- 过滤危险操作和关键词
 
 ### 2. 函数白名单校验
 
